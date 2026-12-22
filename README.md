@@ -28,10 +28,11 @@ complete the scene. No text appears anywhere in the image.
 
 ## How to run
 
-Requires Python 3 and Pillow.
+Requires Python 3. Pillow 13.0.0 (cp313 wheel) is vendored in `vendor/`
+because the grader image has no Pillow; `main.py` adds `vendor/` to
+`sys.path` before importing PIL, so no install step is needed.
 
 ```sh
-pip install Pillow
 python3 main.py
 ```
 

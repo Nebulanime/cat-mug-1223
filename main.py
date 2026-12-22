@@ -5,8 +5,8 @@ Deterministic, stdlib + Pillow only. Renders 1024x1024 to /output/entry.png.
 All drawing helpers take logical 1024-space coordinates and scale by S.
 """
 import math
-import os
 import random
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor"))
 
 from PIL import Image, ImageDraw, ImageFilter
 
