@@ -6,7 +6,19 @@ All drawing helpers take logical 1024-space coordinates and scale by S.
 """
 import math
 import random
-import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor"))
+import os
+import sys
+
+try:
+    import PIL  # noqa: F401
+except ImportError:
+    import zipfile
+
+    if not os.path.exists("/tmp/pillow-vendor/PIL/__init__.py"):
+        _wheel = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor", "pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl")
+        with zipfile.ZipFile(_wheel) as _zf:
+            _zf.extractall("/tmp/pillow-vendor")
+    sys.path.insert(0, "/tmp/pillow-vendor")
 
 from PIL import Image, ImageDraw, ImageFilter
 
